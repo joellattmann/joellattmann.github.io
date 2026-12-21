@@ -492,3 +492,8 @@ footer { view-transition-name: site-links; }
 
 /* download arrow: drawn, so it sits on the text baseline in every browser */
 .down { height: 0.54em; width: 0.45em; vertical-align: baseline; overflow: visible; fill: none; stroke: currentColor; stroke-width: 0.7; }
+
+/* software: buttons line up with the bottom of the logo */
+.entry:not(.pub) > div:last-child { display: flex; flex-direction: column; }
+.entry:not(.pub) .links { margin-top: auto; padding-top: 1.5rem; }
+.entry-link { display: block; width: fit-content; }
