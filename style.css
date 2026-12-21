@@ -49,7 +49,7 @@ header {
   font-size: 0.95rem;
   letter-spacing: -0.01em;
   text-decoration: none;
-  margin-right: 0.5rem;
+  margin-right: 0;
 }
 
 nav { display: flex; gap: 0.3rem; flex-wrap: wrap; }
@@ -488,3 +488,6 @@ footer { view-transition-name: site-links; }
 
 /* ---------- page intro ---------- */
 .page-intro { margin: -1.2rem 0 3rem; font-size: 1.05rem; }
+
+/* download arrow: the orcid/github arrow, rotated to point down */
+.down { display: inline-block; transform: rotate(135deg); }
