@@ -485,3 +485,6 @@ footer { view-transition-name: site-links; }
   nav { gap: 0.25rem; flex-wrap: nowrap; }
   nav a { padding: 0 0.4rem; font-size: 11px; }
 }
+
+/* ---------- page intro ---------- */
+.page-intro { max-width: 40rem; margin: -1.2rem 0 3rem; font-size: 1.05rem; }
