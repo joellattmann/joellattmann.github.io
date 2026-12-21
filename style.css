@@ -226,6 +226,7 @@ main {
 }
 .entry:hover img { filter: none; }
 
+.entry { font-size: 15px; }   /* same main text size as the windows */
 .entry p { max-width: 38rem; }
 .entry p + p { margin-top: 0.8rem; }
 
@@ -431,7 +432,7 @@ footer a:hover { color: #fff; }
 /* ---------- research ---------- */
 .entry.pub { padding-bottom: 1.6rem; }
 .entry.pub + .entry.pub { margin-top: 0; }
-.pub-title { font-size: 1.05rem; max-width: 40rem; }
+.pub-title { font-size: 15px; max-width: 40rem; }
 .pub-authors { margin-top: 0.4rem; color: var(--dim); font-size: 0.92rem; }
 .pub-authors b { color: var(--fg); font-weight: 400; }
 
@@ -487,7 +488,7 @@ footer { view-transition-name: site-links; }
 }
 
 /* ---------- page intro ---------- */
-.page-intro { margin: -1.2rem 0 3rem; font-size: 1.05rem; }
+.page-intro { margin: -1.2rem 0 3rem; font-size: 15px; }
 
-/* download arrow: the orcid/github arrow, rotated to point down */
-.down { display: inline-block; transform: rotate(135deg); }
+/* download arrow: drawn, so it sits on the text baseline in every browser */
+.down { height: 0.54em; width: 0.45em; vertical-align: baseline; overflow: visible; fill: none; stroke: currentColor; stroke-width: 0.7; }
