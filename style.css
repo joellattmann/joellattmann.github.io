@@ -202,18 +202,9 @@ main {
   transform-origin: left;
 }
 
-/* small labels type themselves when a row comes into view (main.js).
-   Hidden from the first paint via html.reveal (set in <head>); lines and text are static. */
-.reveal .entry:not(.in) > div:first-child > .label { visibility: hidden; }
-.label { position: relative; }
-.caret {
-  position: absolute;
-  width: 0.55em; height: 1.1em;
-  margin-left: 0.15em;
-  background: var(--fg);
-  animation: caret 0.5s steps(1) infinite;
-}
-@keyframes caret { 50% { opacity: 0; } }
+/* on page load the small labels start white and settle to grey; nothing moves */
+.entry > div:first-child > .label { animation: settle 1.6s 0.25s ease-out backwards; }
+@keyframes settle { from { color: var(--fg); } }
 
 .entry h2 {
   font-family: var(--sans);
@@ -448,6 +439,7 @@ footer a:hover { color: #fff; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .entry > div:first-child > .label { animation: none; }
   .landing .name, .landing .note { animation: none; opacity: 1; }
   .loader { display: none; }
   .win { animation: none; opacity: 1; }
