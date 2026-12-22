@@ -202,36 +202,9 @@ main {
   transform-origin: left;
 }
 
-/* reveal: a white line shoots across and fades to grey, the label types itself (main.js),
-   the text slides out from behind the line. Hidden from the first paint via html.reveal (set in <head>). */
-.entry { overflow: clip; }
-.reveal .entry::before { transform: scaleX(0); }
-.reveal .entry > div:first-child > .label { visibility: hidden; }
-.reveal .entry > div:last-child, .reveal .entry-link { opacity: 0; }
-
-.reveal .entry.in::before { animation: sweep 1.1s both; }
-.reveal .entry.in > div:first-child > .label { visibility: visible; }
-.reveal .entry.in > div:last-child, .reveal .entry.in .entry-link {
-  animation: emerge 0.75s 0.35s cubic-bezier(.16,1,.3,1) both;
-}
-@keyframes sweep {
-  0%   { transform: scaleX(0); background: #fff; animation-timing-function: cubic-bezier(.7,0,.2,1); }
-  60%  { transform: scaleX(1); background: #fff; }
-  100% { transform: scaleX(1); background: var(--faint); }
-}
-@keyframes emerge {
-  from { opacity: 0; transform: translateY(calc(-100% - 1rem)); }
-  40%  { opacity: 1; }
-  to   { opacity: 1; transform: none; }
-}
-/* where text sits under the label it unfolds downwards instead, so it never crosses the typing */
-.reveal .entry.in .entry-link { animation-name: unfold; }
-@media (max-width: 700px) { .reveal .entry.in > div:last-child { animation-name: unfold; } }
-@keyframes unfold {
-  from { opacity: 0; transform: translateY(-0.6rem); clip-path: inset(0 0 100% 0); }
-  30%  { opacity: 1; }
-  to   { opacity: 1; transform: none; clip-path: inset(-1rem); }
-}
+/* small labels type themselves when a row comes into view (main.js).
+   Hidden from the first paint via html.reveal (set in <head>); lines and text are static. */
+.reveal .entry:not(.in) > div:first-child > .label { visibility: hidden; }
 .label { position: relative; }
 .caret {
   position: absolute;

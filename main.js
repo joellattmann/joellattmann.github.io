@@ -287,7 +287,7 @@ if (wins.length && dock) {
   });
 }
 
-// reveal for list entries: line sweep and slide are CSS, the label is typed here
+// list entries: the small label types itself when its row comes into view
 const entries = document.querySelectorAll('.entry');
 if (entries.length && document.documentElement.classList.contains('reveal')) {
   const type = label => {
