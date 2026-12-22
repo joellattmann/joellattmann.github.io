@@ -287,18 +287,36 @@ if (wins.length && dock) {
   });
 }
 
-// scroll reveal for list entries on every tab
+// reveal for list entries: line sweep and slide are CSS, the label is typed here
 const entries = document.querySelectorAll('.entry');
-if (entries.length && 'IntersectionObserver' in window) {
-  document.documentElement.classList.add('js-reveal');
+if (entries.length && document.documentElement.classList.contains('reveal')) {
+  const type = label => {
+    const text = label.textContent, caret = document.createElement('span');
+    const typed = document.createElement('span'), rest = document.createElement('span');
+    caret.className = 'caret';
+    rest.style.visibility = 'hidden';          // keeps its space, so nothing shifts
+    label.replaceChildren(typed, caret, rest);
+    const t0 = performance.now(), per = 28;     // ms per letter
+    const step = now => {
+      const n = Math.min(text.length, Math.floor((now - t0) / per));
+      typed.textContent = text.slice(0, n);
+      rest.textContent = text.slice(n);
+      if (n < text.length) requestAnimationFrame(step);
+      else setTimeout(() => { label.textContent = text; }, 900);
+    };
+    rest.textContent = text;
+    requestAnimationFrame(step);
+  };
   const io = new IntersectionObserver(items => {
-    items.forEach(it => {
-      if (!it.isIntersecting) return;
-      // stagger rows that enter together
-      const i = [...entries].indexOf(it.target);
-      setTimeout(() => it.target.classList.add('in'), (i % 4) * 120);
-      io.unobserve(it.target);
+    items.filter(it => it.isIntersecting).forEach((it, i) => {   // rows that enter together follow one another
+      const row = it.target, wait = 120 + i * 130;
+      io.unobserve(row);
+      setTimeout(() => {
+        row.classList.add('in');
+        const label = row.querySelector(':scope > div:first-child > .label');
+        if (label) type(label);
+      }, wait);
     });
-  }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+  }, { threshold: 0.1 });
   entries.forEach(e => io.observe(e));
 }
